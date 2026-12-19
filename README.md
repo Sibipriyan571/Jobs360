@@ -20,6 +20,20 @@ Jobs360 is a Django-based job listing platform designed to help job seekers disc
 - HTML, CSS, and JavaScript
 - Adzuna API
 
+## Screenshots
+
+### Homepage
+![Jobs360 Homepage](screenshots/home.png)
+
+### Job Search
+![Job Search](screenshots/search.png)
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Register Page
+![Register Page](screenshots/register.png)
+
 ## Project Setup
 
 1. Clone the repository:
