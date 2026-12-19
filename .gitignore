@@ -10,3 +10,4 @@ venv/
 *.sqlite3
 *_backup*
 jobs_backup.json
+staticfiles/
