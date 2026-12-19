@@ -1,0 +1,99 @@
+/* 1. Common page settings */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333333;
+}
+
+/* 2. Website header */
+
+header {
+    background-color: #172554;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* 3. Main heading */
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 5px;
+}
+
+/* 4. Navigation bar */
+
+nav {
+    background-color: #1e3a8a;
+    padding: 15px;
+    text-align: center;
+}
+
+/* 5. Navigation links */
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-weight: bold;
+}
+
+/* 6. Main content */
+
+main {
+    width: 85%;
+    margin: 30px auto;
+}
+
+/* 7. Sections */
+
+section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+}
+
+/* 8. Section headings */
+
+section h2 {
+    color: #172554;
+}
+
+/* 9. Search input */
+
+input {
+    padding: 12px;
+    width: 60%;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+}
+
+/* 10. Buttons */
+
+button {
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* 11. Button hover effect */
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+/* 12. Footer */
+
+footer {
+    background-color: #172554;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}

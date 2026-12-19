@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+
+    <title>Jobs360 | Find Your Dream Job</title>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>    
+        <div class="header-container">
+            <div class="logo">
+                <h1>Jobs360<span>.</span></h1>
+                <p>Your Career, Our Priority</p>
+            </div>
+
+            
+            <nav>
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'search_jobs' %}">Find Jobs</a>
+
+                {% if user.is_authenticated %}
+                    <span style="color: #374151 !important; font-weight: 600;">
+                        Welcome, {{ user.username }}
+                    </span>
+
+                    <form method="POST" action="{% url 'logout' %}" style="display: inline;">
+                        {% csrf_token %}
+                    <style>
+    .nav-logout-button {
+        background-color: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 9px 18px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-left: 10px;
+        transition: all 0.3s ease;
+    }
+
+    .nav-logout-button:hover {
+        background-color: #1d4ed8;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+</style>
+
+<button type="submit" class="nav-logout-button">
+    Logout
+</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'register' %}">Register</a>
+                {% endif %}
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h2>Find Your Dream Job Today</h2>
+
+            <p>
+                Discover opportunities, connect with employers,
+                and take the next step in your career.
+            </p>
+
+            <!-- Search Form -->
+            <form id="jobSearchForm" action="/search/" method="GET">
+
+                <input type="text" name="q" id="jobTitle" placeholder="Job title or skills"
+                    value="{{ keyword|default:'' }}">
+
+                <input type="text" name="location" id="location" placeholder="Location"
+                    value="{{ location|default:'' }}">
+
+                <input type="text" name="user_skills" id="userSkills" placeholder="Your skills (e.g. Python, Django, SQL)"
+                    value="{{ user_skills|default:'' }}">
+
+                <select name="job_type" id="jobType">
+                    <option value="">All Job Types</option>
+
+                    <option value="full_time" {% if job_type == "full_time" %}selected{% endif %}>Full Time</option>
+                    <option value="internship" {% if job_type == "internship" %}selected{% endif %}>Internship</option>
+                    <option value="part_time" {% if job_type == "part_time" %}selected{% endif %}>Part Time</option>
+                    <option value="contract" {% if job_type == "contract" %}selected{% endif %}>Contract</option>
+                </select>
+
+
+                <!-- Job Category -->
+                <select name="category" id="category">
+
+                    <option value="">All IT Categories</option>
+
+                    <option value="Python" {% if category == "Python" %}selected{% endif %}>
+                        Python
+                    </option>
+
+                    <option value="Java" {% if category == "Java" %}selected{% endif %}>
+                        Java
+                    </option>
+
+                    <option value="Web Development" {% if category == "Web Development" %}selected{% endif %}>
+                        Web Development
+                    </option>
+
+                    <option value="Data Analytics" {% if category == "Data Analytics" %}selected{% endif %}>
+                        Data Analytics
+                    </option>
+
+                    <option value="AI/ML" {% if category == "AI/ML" %}selected{% endif %}>
+                        AI / ML
+                    </option>
+
+                    <option value="Cloud & DevOps" {% if category == "Cloud & DevOps" %}selected{% endif %}>
+                        Cloud & DevOps
+                    </option>
+
+                    <option value="Testing & QA" {% if category == "Testing & QA" %}selected{% endif %}>
+                        Testing & QA
+                    </option>
+
+                    <option value="Software Development" {% if category == "Software Development" %}selected{% endif %}>
+                        Software Development
+                    </option>
+
+                    <option value="Database" {% if category == "Database" %}selected{% endif %}>
+                        Database
+                    </option>
+
+                    <option value="Other" {% if category == "Other" %}selected{% endif %}>
+                        Other
+                    </option>
+
+                </select>
+
+
+                <select name="experience" id="experience">
+                    <option value="">All Experience Levels</option>
+
+                    <option value="Fresher" {% if experience == "Fresher" %}selected{% endif %}>Fresher</option>
+
+                    <option value="0-1 years" {% if experience == "0-1 years" %}selected{% endif %}>0-1 Years</option>
+
+                    <option value="1-2 years" {% if experience == "1-2 years" %}selected{% endif %}>1-2 Years</option>
+
+                    <option value="2-3 years" {% if experience == "2-3 years" %}selected{% endif %}>2-3 Years</option>
+
+                    <option value="3+ years" {% if experience == "3+ years" %}selected{% endif %}>3+ Years</option>
+                
+                    <option value="Not specified" {% if experience == "Not specified" %}selected{% endif %}>Not Specified</option>
+
+                </select>
+
+                <!-- Minimum Salary -->
+                <select name="min_salary" id="minSalary">
+                    <option value="">Minimum Salary</option>
+                    <option value="300000" {% if min_salary == "300000" %}selected{% endif %}>₹3 LPA</option>
+                    <option value="500000" {% if min_salary == "500000" %}selected{% endif %}>₹5 LPA</option>
+                    <option value="800000" {% if min_salary == "800000" %}selected{% endif %}>₹8 LPA</option>
+                    <option value="1000000" {% if min_salary == "1000000" %}selected{% endif %}>₹10 LPA</option>
+                    <option value="1500000" {% if min_salary == "1500000" %}selected{% endif %}>₹15 LPA</option>
+                </select>
+
+                <!-- Maximum Salary -->
+                <select name="max_salary" id="maxSalary">
+                    <option value="">Maximum Salary</option>
+                    <option value="500000" {% if max_salary == "500000" %}selected{% endif %}>₹5 LPA</option>
+                    <option value="800000" {% if max_salary == "800000" %}selected{% endif %}>₹8 LPA</option>
+                    <option value="1000000" {% if max_salary == "1000000" %}selected{% endif %}>₹10 LPA</option>
+                    <option value="1500000" {% if max_salary == "1500000" %}selected{% endif %}>₹15 LPA</option>
+                    <option value="2000000" {% if max_salary == "2000000" %}selected{% endif %}>₹20 LPA</option>
+                    <option value="3000000" {% if max_salary == "3000000" %}selected{% endif %}>₹30 LPA</option>
+                </select>
+
+                <button type="submit">Search Jobs</button>
+
+            </form>
+        </section>
+        </section>
+
+        <!-- POPULAR JOB CATEGORIES -->
+
+        <section class="categories-section">
+
+            <div class="categories-header">
+                <h2>Explore Job Categories</h2>
+                <p>Find opportunities based on your technical skills.</p>
+            </div>
+
+            <div class="categories-container">
+
+                <a href="/search/?category=Python" class="category-card">
+                    <span class="category-icon">🐍</span>
+                    <h3>Python Development</h3>
+                    <p>Explore Python Developer jobs</p>
+                </a>
+
+                <a href="/search/?category=Java" class="category-card">
+                    <span class="category-icon">☕</span>
+                    <h3>Java Development</h3>
+                    <p>Explore Java Developer jobs</p>
+                </a>
+
+                <a href="/search/?category=Web%20Development" class="category-card">
+                    <span class="category-icon">🌐</span>
+                    <h3>Web Development</h3>
+                    <p>Frontend and Backend jobs</p>
+                </a>
+
+                <a href="/search/?category=Data%20Analytics" class="category-card">
+                    <span class="category-icon">📊</span>
+                    <h3>Data Analytics</h3>
+                    <p>Explore Data Analyst jobs</p>
+                </a>
+
+                <a href="/search/?category=AI%2FML" class="category-card">
+                    <span class="category-icon">🤖</span>
+                    <h3>AI / ML</h3>
+                    <p>Explore AI and ML opportunities</p>
+                </a>
+
+                <a href="/search/?category=Cloud%20%26%20DevOps" class="category-card">
+                    <span class="category-icon">☁️</span>
+                    <h3>Cloud & DevOps</h3>
+                    <p>Explore Cloud Engineer jobs</p>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- JOBS360 STATISTICS -->
+
+            <section class="stats-section">
+
+                <div class="stats-header">
+                    <h2>Jobs360 at a Glance</h2>
+                    <p>Connecting talent with opportunities.</p>
+                </div>
+
+                <div class="stats-container">
+
+                    <div class="stat-card">
+                        <span>💼</span>
+                        <h3>{{ total_jobs }}</h3>
+                        <p>Jobs Listed</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>🏢</span>
+                        <h3>{{ companies_count }}</h3>
+                        <p>Companies</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>🚀</span>
+                        <h3>{{ total_jobs }}</h3>
+                        <p>Job Opportunities</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+<!-- Job Listings -->
+<section class="job-listings">
+
+    <!-- Job Listings -->
+    <section class="job-listings">
+        <!-- Job Listings -->
+        <section class="job-listings">
+
+            <div class="section-header">
+                <h2>Available Jobs</h2>
+                <p>{{ total_jobs|default:jobs.count }} jobs found</p>
+                <p>Explore opportunities and find your next career.</p>
+            </div>
+
+            <div class="job-container">
+
+                {% for job in jobs %}
+
+                <div class="job-card">
+
+                    <!-- Card Header -->
+                    <div class="job-card-header">
+
+                        <div class="company-info">
+                            <span class="company-icon">J</span>
+
+                            <div>
+                                <h3>{{ job.title }}</h3>
+                                <p class="company-name">{{ job.company }}</p>
+                            </div>
+                        </div>
+
+                        <span class="job-badge job-{{ job.job_type|slugify }}">
+                            {{ job.get_job_type_display|default:job.job_type|title }}
+                        </span>
+
+                    </div>
+
+                    <!-- Job Information -->
+                    <div class="job-details">
+
+                        <span>📍 {{ job.location }}</span>
+
+                        <span>💰 {{ job.salary_display }}</span>
+
+                        <span>💼 {{ job.experience }}</span>
+
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="job-skills">
+                        <h4>Required Skills</h4>
+                        <p>{{ job.skills|truncatewords:20 }}</p>
+                    </div>
+
+                    <!-- Smart Job Match Score -->
+                    {% if user_skills %}
+                    <div class="job-match">
+                        <h4>🎯 Your Job Match</h4>
+
+                        <p class="match-score">
+                            {{ job.match_score }}% Match
+                        </p>
+
+                        {% if job.matched_skills %}
+                            <p>
+                                <strong>Matched Skills:</strong>
+                                {{ job.matched_skills|join:", "|title }}
+                            </p>
+                        {% else %}
+                            <p>No matching skills found.</p>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Job Description -->
+                    <div class="job-description">
+                        <p>{{ job.description|truncatewords:30 }}</p>
+                    </div>
+
+                    <!-- Card Footer -->
+                    <div class="job-card-footer">
+
+                        <span class="posted-date">
+                            📅 {{ job.posted_at|date:"d M Y" }}
+                        </span>
+
+                        <a href="{{ job.apply_url }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="apply-btn">
+                            Apply Now →
+                        </a>
+
+                    </div>
+
+                </div>
+
+                {% empty %}
+
+                <p class="no-jobs">
+                    No jobs available right now. Please check again later.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+            
+            <!-- Pagination -->
+            <div class="pagination">
+
+                {% if page_obj.has_previous %}
+                    <a href="?{% if query_string %}{{ query_string }}&{% endif %}page=1">
+                        First
+                    </a>
+
+                    <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.previous_page_number }}">
+                        Previous
+                    </a>
+                {% endif %}
+
+                <span>
+                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                </span>
+
+                {% if page_obj.has_next %}
+                    <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.next_page_number }}">
+                        Next
+                    </a>
+
+                    <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.paginator.num_pages }}">
+                        Last
+                    </a>
+                {% endif %}
+
+            </div>
+
+
+
+        </section>
+
+    </main>
+
+            <!-- JOBS360 FOOTER -->
+
+        <footer class="main-footer">
+
+            <div class="footer-container">
+
+                <div class="footer-about">
+                    <h2>Jobs360<span>.</span></h2>
+                    <p>
+                        Discover opportunities, develop your skills
+                        and build your dream career with Jobs360.
+                    </p>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <a href="/">Home</a>
+                    <a href="/search/">Find Jobs</a>
+                    <a href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'register' %}">Register</a>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Popular Categories</h3>
+                    <a href="/search/?category=Python">Python</a>
+                    <a href="/search/?category=Java">Java</a>
+                    <a href="/search/?category=AI%2FML">AI / ML</a>
+                    <a href="/search/?category=Data%20Analytics">Data Analytics</a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Jobs360. All rights reserved.</p>
+                <p>Built with Python & Django.</p>
+            </div>
+
+        </footer>
+
+    <script src="{% static 'jobs/script.js' %}"></script>
+
+</body>
+
+</html>
